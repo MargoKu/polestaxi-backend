@@ -1,11 +1,6 @@
 namespace PolesTaxi.DriverService.Handler.Http;
 
+/// <summary>HTTP JSON идёт через gRPC JSON transcoding.</summary>
 public sealed class HttpHandler
 {
-    private readonly Service.IService _service;
-
-    public HttpHandler(Service.IService service)
-    {
-        _service = service;
-    }
 }
