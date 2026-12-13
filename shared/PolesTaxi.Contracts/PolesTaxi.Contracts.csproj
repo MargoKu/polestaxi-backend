@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PolesTaxi.Contracts</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Api.CommonProtos" Version="2.16.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.28.3" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.67.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.67.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="..\proto\user\user.proto" GrpcServices="Both" ProtoRoot="..\proto" />
+    <Protobuf Include="..\proto\auth\auth.proto" GrpcServices="Both" ProtoRoot="..\proto" />
+    <Protobuf Include="..\proto\driver\driver.proto" GrpcServices="Both" ProtoRoot="..\proto" />
+    <Protobuf Include="..\proto\order\order.proto" GrpcServices="Both" ProtoRoot="..\proto" />
+    <Protobuf Include="..\proto\wallet\wallet.proto" GrpcServices="Both" ProtoRoot="..\proto" />
+    <Protobuf Include="..\proto\analytic\analytic.proto" GrpcServices="Both" ProtoRoot="..\proto" />
+    <Protobuf Include="..\proto\events\events.proto" GrpcServices="None" ProtoRoot="..\proto" />
+  </ItemGroup>
+</Project>
