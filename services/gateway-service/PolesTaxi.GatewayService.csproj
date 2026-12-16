@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
@@ -8,6 +8,10 @@
     <AssemblyName>PolesTaxi.GatewayService</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.2.0" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\shared\PolesTaxi.Shared\PolesTaxi.Shared.csproj" />
+    <ProjectReference Include="..\..\shared\PolesTaxi.Contracts\PolesTaxi.Contracts.csproj" />
   </ItemGroup>
 </Project>

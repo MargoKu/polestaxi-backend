@@ -11,6 +11,7 @@
 | `POST /v1/users/{id}/roles` | нет | нет | нет | да |
 | `/v1/drivers/me` | нет | да | нет | да |
 | `POST /v1/orders` | да | нет | нет | да |
+| `POST /v1/orders/{id}/accept` (start/complete/decline) | нет | да | нет | да |
 | `GET /v1/orders` (свои) | да | да (свои как водитель) | да (поиск) | да |
 | `/v1/wallets/me` | да | да | нет | да |
 | `/v1/analytics/*` | нет | нет | да | да |
