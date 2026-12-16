@@ -38,6 +38,34 @@ service OrderService {
       body: "*"
     };
   }
+
+  rpc Accept(GetOrderRequest) returns (OrderResponse) {
+    option (google.api.http) = {
+      post: "/v1/orders/{id}/accept"
+      body: "*"
+    };
+  }
+
+  rpc Decline(GetOrderRequest) returns (OrderResponse) {
+    option (google.api.http) = {
+      post: "/v1/orders/{id}/decline"
+      body: "*"
+    };
+  }
+
+  rpc Start(GetOrderRequest) returns (OrderResponse) {
+    option (google.api.http) = {
+      post: "/v1/orders/{id}/start"
+      body: "*"
+    };
+  }
+
+  rpc Complete(GetOrderRequest) returns (OrderResponse) {
+    option (google.api.http) = {
+      post: "/v1/orders/{id}/complete"
+      body: "*"
+    };
+  }
 }
 
 enum OrderStatus {

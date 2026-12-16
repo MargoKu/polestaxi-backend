@@ -33,6 +33,9 @@ message OrderStatusChangedEvent {
   polestaxi.order.v1.OrderStatus from_status = 4;
   polestaxi.order.v1.OrderStatus to_status = 5;
   google.protobuf.Timestamp occurred_at = 6;
+  double price = 7;
+  int64 distance_meters = 8;
+  polestaxi.driver.v1.TaxiType taxi_type = 9;
 }
 
 message PaymentCompletedEvent {
