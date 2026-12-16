@@ -1,47 +1,43 @@
-# PolesTaxi — фаза 1
+# PolesTaxi — фаза 4 (Business Logic)
 
-Архитектура, схемы данных и контракты API. Реализация слоёв repository / handler / service — в папках `2-фаза` … `5-фаза`.
+Копия фазы 3 + сага поездки: Order оркестрирует Driver и Wallet, pricing, RBAC на Gateway, unit-тесты service-слоя.
 
-Репозиторий **private**. NDA: не публиковать.
+## Что добавлено относительно фазы 3
 
-## Что здесь
+- Заказ: списание при create, назначение водителя, accept/decline/start/complete, refund при cancel
+- Кошелёк: идемпотентный Debit/Refund, 409 при нехватке средств
+- Регистрация падает, если Wallet/Driver недоступны
+- Gateway режет по ролям (`docs/RBAC.md`)
 
-| InnoTaxi | Здесь |
-| --- | --- |
-| Phase 1 Architecture Foundation | структура монорепо, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/architecture.drawio](docs/architecture.drawio) |
-| Phase 2 Database Design | [docs/databases.drawio](docs/databases.drawio), [docs/DATA.md](docs/DATA.md) |
-| Phase 3 API Contracts | [shared/proto](shared/proto), [shared/openapi](shared/openapi), [shared/graphql](shared/graphql) |
+Жизненный цикл заказа: `created` → `driver_assigned` → `in_progress` → `completed` | `cancelled`.
 
-Диаграммы: открыть `.drawio` в [diagrams.net](https://app.diagrams.net/) или в VS Code (расширение Draw.io).
+Водительские действия (JWT Driver):
 
-## Стек (язык C#, остальное как в InnoTaxi)
+- `POST /v1/orders/{id}/accept`
+- `POST /v1/orders/{id}/decline`
+- `POST /v1/orders/{id}/start`
+- `POST /v1/orders/{id}/complete`
 
-| InnoTaxi (Go) | PolesTaxi (C#) |
-| --- | --- |
-| Gin / Fiber | ASP.NET Core |
-| gRPC-Gateway (`google.api.http`) | gRPC JSON transcoding |
-| mongo-driver | MongoDB.Driver |
-| sqlx | Dapper + Npgsql |
-| Redis | StackExchange.Redis |
-| golang-jwt | System.IdentityModel.Tokens.Jwt |
-| Kafka | Confluent.Kafka |
-| Elasticsearch | Elastic.Clients.Elasticsearch |
-| ClickHouse | ClickHouse.Client |
-| GraphQL | HotChocolate |
-| NGINX API gateway | NGINX + YARP (Gateway Service) |
-| testify / gomock / dockertest | xUnit / NSubstitute / Testcontainers (со 2-й фазы) |
+## Инфра и порты
 
-Фронтенды (Vue 3, React) — отдельным этапом, не в этой фазе.
+Как в фазе 3: системный Postgres/Redis/Mongo на `:5432`/`:6379`/`:27017` не трогаем.
 
-## Сборка каркаса
+```bash
+docker compose -f deploy/docker-compose.yml up -d --wait
+# или всё сразу:
+bash deploy/run-all.sh
+```
+
+Строки подключения: [`.env.example`](.env.example).
+
+## Сборка и тесты
 
 ```bash
 dotnet restore PolesTaxi.slnx
 dotnet build PolesTaxi.slnx
+dotnet test PolesTaxi.slnx
 ```
-
-Каркас **не** поднимает HTTP-серверы и не ходит в БД.
 
 ## Следующий шаг
 
-Скопировать эту папку в `2-фаза` и реализовать Data Layer (сначала User + Auth).
+Скопировать `4-фаза` → `5-фаза` (интеграция, k8s — InnoTaxi Phase 7).
